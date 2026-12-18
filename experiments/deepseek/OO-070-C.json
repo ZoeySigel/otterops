@@ -1,0 +1,155 @@
+{
+  "ID": "OO-070",
+  "Group": "C",
+  "Model": "deepseek-flash",
+  "Digest": "17b9a67d534ac549dcbbc337b3c6ea6152eae40e6b2e6d98c157d53d48651fdd",
+  "Cutoff": 11.87,
+  "Report": {
+    "Mode": "model",
+    "Answer": {
+      "Root": "healthy",
+      "Citations": [
+        "inspect_window"
+      ],
+      "Summary": "success恒100%，qps恒4，apis=2，ready=0；outbox后六点中位24.5、末值27，overdue末值7，属积压非故障。",
+      "Counter": "mysql/redis/rabbitmq末值4.25/3.22/5.02ms，仅短时尖峰24.74/24.12/26.64ms，已回落。",
+      "Next": "持续观察outbox与overdue是否继续上升，并核对投递延迟；当前无依赖不可达证据。"
+    },
+    "Calls": [
+      {
+        "Tool": "query_metrics",
+        "Data": {
+          "apis": 2,
+          "consumers": 1,
+          "mysql": 4.25,
+          "oldest": 5,
+          "outbox": 27,
+          "overdue": 7,
+          "p95": 29.95,
+          "qps": 4,
+          "rabbitmq": 5.02,
+          "ready": 0,
+          "redis": 3.22,
+          "success": 100,
+          "t": 11.87,
+          "unacked": 0
+        }
+      },
+      {
+        "Tool": "inspect_window",
+        "Data": {
+          "apis": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "consumers": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "mysql": [
+            3.78,
+            3.36,
+            3.06,
+            24.74,
+            4.25
+          ],
+          "oldest": [
+            0,
+            4.5,
+            0,
+            5,
+            5
+          ],
+          "outbox": [
+            1,
+            24.5,
+            0,
+            27,
+            27
+          ],
+          "overdue": [
+            0,
+            4.5,
+            0,
+            7,
+            7
+          ],
+          "p95": [
+            31.49,
+            31.43,
+            26.94,
+            58.62,
+            29.95
+          ],
+          "qps": [
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "rabbitmq": [
+            5.06,
+            5.04,
+            4.62,
+            26.64,
+            5.02
+          ],
+          "ready": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "redis": [
+            3.49,
+            3.2,
+            2.83,
+            24.12,
+            3.22
+          ],
+          "success": [
+            100,
+            100,
+            100,
+            100,
+            100
+          ],
+          "unacked": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "Tokens": 1140,
+    "Millis": 1580,
+    "Error": "",
+    "Usage": [
+      {
+        "Model": "deepseek-flash",
+        "prompt_tokens": 484,
+        "prompt_cache_hit_tokens": 256,
+        "completion_tokens": 22,
+        "total_tokens": 506
+      },
+      {
+        "Model": "deepseek-flash",
+        "prompt_tokens": 501,
+        "prompt_cache_hit_tokens": 128,
+        "completion_tokens": 133,
+        "total_tokens": 634
+      }
+    ]
+  }
+}

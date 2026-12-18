@@ -1,0 +1,255 @@
+{
+  "ID": "OO-011",
+  "Group": "D",
+  "Model": "deepseek-flash",
+  "Digest": "01d8b40df61e1de4c7fa96742ebc8be4218ead14b80893196f97d3be9acec06b",
+  "Cutoff": 11.8,
+  "Report": {
+    "Mode": "model",
+    "Answer": {
+      "Root": "rabbitmq",
+      "Citations": [
+        "inspect_window"
+      ],
+      "Summary": "rabbitmq探针后六点中位1000ms不可达，前六点6.77ms；success后六点0%，apis降至0，consumers降至0。",
+      "Counter": "mysql/redis探针正常(约4ms)，ready与overdue为0，无积压反证；但rabbitmq持续1000ms且消费者退出，指向代理不可达而非api自身。",
+      "Next": "检查AMQP握手与连接重建，恢复代理后确认apis=2、consumers=1、success回升。"
+    },
+    "Calls": [
+      {
+        "Tool": "query_metrics",
+        "Data": {
+          "apis": 0,
+          "consumers": 0,
+          "mysql": 4.08,
+          "oldest": 0,
+          "outbox": 0,
+          "overdue": 0,
+          "p95": 0,
+          "qps": 4,
+          "rabbitmq": 1000,
+          "ready": 0,
+          "redis": 4.02,
+          "success": 0,
+          "t": 11.8,
+          "unacked": 0
+        }
+      },
+      {
+        "Tool": "inspect_window",
+        "Data": {
+          "candidates": [
+            {
+              "Service": "rabbitmq",
+              "Score": 100,
+              "Evidence": [
+                "rabbitmq"
+              ]
+            },
+            {
+              "Service": "api",
+              "Score": 96,
+              "Evidence": [
+                "success",
+                "apis"
+              ]
+            },
+            {
+              "Service": "worker",
+              "Score": 55,
+              "Evidence": [
+                "consumers"
+              ]
+            }
+          ],
+          "dependencies": [
+            [
+              "api",
+              "outbox"
+            ],
+            [
+              "outbox",
+              "publisher"
+            ],
+            [
+              "publisher",
+              "rabbitmq"
+            ],
+            [
+              "rabbitmq",
+              "worker"
+            ],
+            [
+              "worker",
+              "storage"
+            ],
+            [
+              "mysql",
+              "outbox"
+            ],
+            [
+              "mysql",
+              "storage"
+            ],
+            [
+              "redis",
+              "api"
+            ]
+          ],
+          "observations": {
+            "apis": [
+              2,
+              0,
+              0,
+              2,
+              0
+            ],
+            "consumers": [
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "mysql": [
+              4.78,
+              3.85,
+              3.33,
+              21.78,
+              4.08
+            ],
+            "oldest": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "outbox": [
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "overdue": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "p95": [
+              37.51,
+              0,
+              0,
+              52.59,
+              0
+            ],
+            "qps": [
+              4,
+              4,
+              4,
+              4,
+              4
+            ],
+            "rabbitmq": [
+              6.77,
+              1000,
+              4.75,
+              1000,
+              1000
+            ],
+            "ready": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "redis": [
+              4.2,
+              4.19,
+              3.28,
+              27.41,
+              4.02
+            ],
+            "success": [
+              100,
+              0,
+              0,
+              100,
+              0
+            ],
+            "unacked": [
+              4,
+              0,
+              0,
+              4,
+              0
+            ]
+          },
+          "reference": {
+            "service": "rabbitmq",
+            "title": "消息代理不可达",
+            "check": "检查 AMQP 握手和连接重建。消费者退出与积压可能来自同一依赖。",
+            "action": "恢复代理连接，等待服务重新连接与回执补齐。"
+          },
+          "signals": [
+            {
+              "Key": "rabbitmq",
+              "Service": "rabbitmq",
+              "Method": "SLO",
+              "At": 3.1,
+              "Value": 1000,
+              "Bound": 65
+            },
+            {
+              "Key": "success",
+              "Service": "api",
+              "Method": "SLO",
+              "At": 3.1,
+              "Value": 0,
+              "Bound": 98
+            },
+            {
+              "Key": "apis",
+              "Service": "api",
+              "Method": "SLO",
+              "At": 3.31,
+              "Value": 0,
+              "Bound": 2
+            },
+            {
+              "Key": "consumers",
+              "Service": "worker",
+              "Method": "SLO",
+              "At": 9.83,
+              "Value": 0,
+              "Bound": 1
+            }
+          ]
+        }
+      }
+    ],
+    "Tokens": 1406,
+    "Millis": 1731,
+    "Error": "",
+    "Usage": [
+      {
+        "Model": "deepseek-flash",
+        "prompt_tokens": 484,
+        "prompt_cache_hit_tokens": 256,
+        "completion_tokens": 22,
+        "total_tokens": 506
+      },
+      {
+        "Model": "deepseek-flash",
+        "prompt_tokens": 769,
+        "prompt_cache_hit_tokens": 128,
+        "completion_tokens": 131,
+        "total_tokens": 900
+      }
+    ]
+  }
+}

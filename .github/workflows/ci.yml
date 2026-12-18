@@ -1,0 +1,24 @@
+name: replay
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: go test -race ./...
+      - run: go vet ./...
+      - run: go -C cmd/executor test ./...
+      - run: go run ./cmd/otterbench
+      - run: go run ./cmd/compare -strict > paired.json
+      - run: python scripts/report.py paired.json --check
+      - run: python scripts/check_release.py
+      - run: npm ci --prefix web && npm run build --prefix web
+      - run: python -m compileall scripts

@@ -1,0 +1,155 @@
+{
+  "ID": "OO-022",
+  "Group": "C",
+  "Model": "deepseek-flash",
+  "Digest": "6e3cac7c5250661420323617f2341a8ad3495adf10f9d310308d7d4f74ff396e",
+  "Cutoff": 12.1,
+  "Report": {
+    "Mode": "model",
+    "Answer": {
+      "Root": "mysql",
+      "Citations": [
+        "inspect_window"
+      ],
+      "Summary": "mysql前六中位4.26ms后六75.67ms，最大82.4ms持续升高；success100%、qps8、ready0，反证非流量或队列问题。",
+      "Counter": "apis曾降至1个，p95后六中位589ms，与mysql延迟同步；redis、rabbitmq正常。",
+      "Next": "核查mysql慢查询与连接池，确认延迟是否持续并观察apis恢复。"
+    },
+    "Calls": [
+      {
+        "Tool": "query_metrics",
+        "Data": {
+          "apis": 2,
+          "consumers": 1,
+          "mysql": 76.14,
+          "oldest": 0,
+          "outbox": 2,
+          "overdue": 0,
+          "p95": 577.33,
+          "qps": 8,
+          "rabbitmq": 6.29,
+          "ready": 0,
+          "redis": 5.52,
+          "success": 100,
+          "t": 12.1,
+          "unacked": 4
+        }
+      },
+      {
+        "Tool": "inspect_window",
+        "Data": {
+          "apis": [
+            2,
+            2,
+            1,
+            2,
+            2
+          ],
+          "consumers": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "mysql": [
+            4.26,
+            75.67,
+            3.47,
+            82.4,
+            76.14
+          ],
+          "oldest": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "outbox": [
+            1,
+            2,
+            0,
+            2,
+            2
+          ],
+          "overdue": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "p95": [
+            112.11,
+            589,
+            34.95,
+            757.95,
+            577.33
+          ],
+          "qps": [
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "rabbitmq": [
+            7.14,
+            6.33,
+            5.21,
+            29.49,
+            6.29
+          ],
+          "ready": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "redis": [
+            4.02,
+            5.12,
+            3.12,
+            17.98,
+            5.52
+          ],
+          "success": [
+            100,
+            100,
+            100,
+            100,
+            100
+          ],
+          "unacked": [
+            1,
+            4,
+            1,
+            4,
+            4
+          ]
+        }
+      }
+    ],
+    "Tokens": 1107,
+    "Millis": 1763,
+    "Error": "",
+    "Usage": [
+      {
+        "Model": "deepseek-flash",
+        "prompt_tokens": 484,
+        "prompt_cache_hit_tokens": 256,
+        "completion_tokens": 22,
+        "total_tokens": 506
+      },
+      {
+        "Model": "deepseek-flash",
+        "prompt_tokens": 493,
+        "prompt_cache_hit_tokens": 128,
+        "completion_tokens": 108,
+        "total_tokens": 601
+      }
+    ]
+  }
+}

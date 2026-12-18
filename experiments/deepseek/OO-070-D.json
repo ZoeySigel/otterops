@@ -1,0 +1,224 @@
+{
+  "ID": "OO-070",
+  "Group": "D",
+  "Model": "deepseek-flash",
+  "Digest": "17b9a67d534ac549dcbbc337b3c6ea6152eae40e6b2e6d98c157d53d48651fdd",
+  "Cutoff": 11.87,
+  "Report": {
+    "Mode": "model",
+    "Answer": {
+      "Root": "publisher",
+      "Citations": [
+        "inspect_window"
+      ],
+      "Summary": "outbox前六中位1后六24.5，末值27超阈值10；overdue末值7；ready与unacked均为0，队列未同步增长，指向投递器停滞。",
+      "Counter": "反证：success恒100%、qps恒4、apis恒2，mysql/redis/rabbitmq探针末值3-5ms正常，仅见短时尖峰，无下游故障。",
+      "Next": "启动投递器，核对发布确认、消费回执与业务记录，并持续观察outbox与overdue是否回落。"
+    },
+    "Calls": [
+      {
+        "Tool": "query_metrics",
+        "Data": {
+          "apis": 2,
+          "consumers": 1,
+          "mysql": 4.25,
+          "oldest": 5,
+          "outbox": 27,
+          "overdue": 7,
+          "p95": 29.95,
+          "qps": 4,
+          "rabbitmq": 5.02,
+          "ready": 0,
+          "redis": 3.22,
+          "success": 100,
+          "t": 11.87,
+          "unacked": 0
+        }
+      },
+      {
+        "Tool": "inspect_window",
+        "Data": {
+          "candidates": [
+            {
+              "Service": "publisher",
+              "Score": 94,
+              "Evidence": [
+                "outbox"
+              ]
+            }
+          ],
+          "dependencies": [
+            [
+              "api",
+              "outbox"
+            ],
+            [
+              "outbox",
+              "publisher"
+            ],
+            [
+              "publisher",
+              "rabbitmq"
+            ],
+            [
+              "rabbitmq",
+              "worker"
+            ],
+            [
+              "worker",
+              "storage"
+            ],
+            [
+              "mysql",
+              "outbox"
+            ],
+            [
+              "mysql",
+              "storage"
+            ],
+            [
+              "redis",
+              "api"
+            ]
+          ],
+          "observations": {
+            "apis": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "consumers": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "mysql": [
+              3.78,
+              3.36,
+              3.06,
+              24.74,
+              4.25
+            ],
+            "oldest": [
+              0,
+              4.5,
+              0,
+              5,
+              5
+            ],
+            "outbox": [
+              1,
+              24.5,
+              0,
+              27,
+              27
+            ],
+            "overdue": [
+              0,
+              4.5,
+              0,
+              7,
+              7
+            ],
+            "p95": [
+              31.49,
+              31.43,
+              26.94,
+              58.62,
+              29.95
+            ],
+            "qps": [
+              4,
+              4,
+              4,
+              4,
+              4
+            ],
+            "rabbitmq": [
+              5.06,
+              5.04,
+              4.62,
+              26.64,
+              5.02
+            ],
+            "ready": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "redis": [
+              3.49,
+              3.2,
+              2.83,
+              24.12,
+              3.22
+            ],
+            "success": [
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "unacked": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "reference": {
+            "service": "publisher",
+            "title": "投递器停滞",
+            "check": "检查未投递意图年龄和 RabbitMQ 探针。若队列没有同步增长，优先检查投递器。",
+            "action": "启动投递器并核对发布确认、消费回执和业务记录。"
+          },
+          "signals": [
+            {
+              "Key": "outbox",
+              "Service": "publisher",
+              "Method": "SLO",
+              "At": 7.88,
+              "Value": 27,
+              "Bound": 10
+            },
+            {
+              "Key": "overdue",
+              "Service": "storage",
+              "Method": "SLO",
+              "At": 10.62,
+              "Value": 7,
+              "Bound": 0
+            }
+          ]
+        }
+      }
+    ],
+    "Tokens": 1346,
+    "Millis": 1545,
+    "Error": "",
+    "Usage": [
+      {
+        "Model": "deepseek-flash",
+        "prompt_tokens": 484,
+        "prompt_cache_hit_tokens": 256,
+        "completion_tokens": 22,
+        "total_tokens": 506
+      },
+      {
+        "Model": "deepseek-flash",
+        "prompt_tokens": 702,
+        "prompt_cache_hit_tokens": 256,
+        "completion_tokens": 138,
+        "total_tokens": 840
+      }
+    ]
+  }
+}

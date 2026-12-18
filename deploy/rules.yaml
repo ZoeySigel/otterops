@@ -1,0 +1,8 @@
+groups:
+  - name: owlet
+    rules:
+      - alert: OwletUnavailable
+        expr: up{job="owlet"} == 0
+        for: 10s
+      - alert: ActionOverBudget
+        expr: increase(owlet_action_e2e_duration_seconds_count[1m]) - ignoring(le) increase(owlet_action_e2e_duration_seconds_bucket{le="5"}[1m]) > 0

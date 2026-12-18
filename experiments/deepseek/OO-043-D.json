@@ -1,0 +1,222 @@
+{
+  "ID": "OO-043",
+  "Group": "D",
+  "Model": "deepseek-flash",
+  "Digest": "dbf62d596cb5b70f92f14b6f25b18bc428dcd74e8bcbb71ea90a98d65f26fd37",
+  "Cutoff": 11.99,
+  "Report": {
+    "Mode": "rules",
+    "Answer": {
+      "Root": "unknown",
+      "Citations": null,
+      "Summary": "",
+      "Counter": "",
+      "Next": ""
+    },
+    "Calls": [
+      {
+        "Tool": "query_metrics",
+        "Data": {
+          "apis": 2,
+          "consumers": 0,
+          "mysql": 24.68,
+          "oldest": 0,
+          "outbox": 2,
+          "overdue": 22,
+          "p95": 49.2,
+          "qps": 8,
+          "rabbitmq": 5.72,
+          "ready": 6,
+          "redis": 4.15,
+          "success": 100,
+          "t": 11.99,
+          "unacked": 0
+        }
+      },
+      {
+        "Tool": "inspect_window",
+        "Data": {
+          "candidates": [
+            {
+              "Service": "worker",
+              "Score": 96,
+              "Evidence": [
+                "consumers"
+              ]
+            }
+          ],
+          "dependencies": [
+            [
+              "api",
+              "outbox"
+            ],
+            [
+              "outbox",
+              "publisher"
+            ],
+            [
+              "publisher",
+              "rabbitmq"
+            ],
+            [
+              "rabbitmq",
+              "worker"
+            ],
+            [
+              "worker",
+              "storage"
+            ],
+            [
+              "mysql",
+              "outbox"
+            ],
+            [
+              "mysql",
+              "storage"
+            ],
+            [
+              "redis",
+              "api"
+            ]
+          ],
+          "observations": {
+            "apis": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "consumers": [
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "mysql": [
+              4.8,
+              4.18,
+              3.69,
+              24.68,
+              24.68
+            ],
+            "oldest": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "outbox": [
+              2,
+              2,
+              0,
+              2,
+              2
+            ],
+            "overdue": [
+              0,
+              17,
+              0,
+              22,
+              22
+            ],
+            "p95": [
+              51.04,
+              44.68,
+              35.91,
+              67.08,
+              49.2
+            ],
+            "qps": [
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            "rabbitmq": [
+              7.4,
+              7.11,
+              5.27,
+              21.86,
+              5.72
+            ],
+            "ready": [
+              0,
+              6,
+              0,
+              6,
+              6
+            ],
+            "redis": [
+              4.77,
+              4.6,
+              3.75,
+              22.99,
+              4.15
+            ],
+            "success": [
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "unacked": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "reference": {
+            "service": "worker",
+            "title": "消费者停止或卡住",
+            "check": "检查消费者数量及 ready 趋势。若消费者归零且 Outbox 稳定，先核查 Worker 实例和版本。",
+            "action": "恢复实验 Worker，观察消费者重新注册和积压清空。"
+          },
+          "signals": [
+            {
+              "Key": "consumers",
+              "Service": "worker",
+              "Method": "SLO",
+              "At": 9.22,
+              "Value": 0,
+              "Bound": 1
+            },
+            {
+              "Key": "overdue",
+              "Service": "storage",
+              "Method": "SLO",
+              "At": 9.74,
+              "Value": 22,
+              "Bound": 0
+            }
+          ]
+        }
+      }
+    ],
+    "Tokens": 1519,
+    "Millis": 1980,
+    "Error": "模型返回无效、超出预算或证据不足，已保留规则诊断。",
+    "Usage": [
+      {
+        "Model": "deepseek-flash",
+        "prompt_tokens": 484,
+        "prompt_cache_hit_tokens": 256,
+        "completion_tokens": 22,
+        "total_tokens": 506
+      },
+      {
+        "Model": "deepseek-flash",
+        "prompt_tokens": 693,
+        "prompt_cache_hit_tokens": 256,
+        "completion_tokens": 320,
+        "total_tokens": 1013
+      }
+    ]
+  }
+}

@@ -1,0 +1,231 @@
+{
+  "ID": "OO-005",
+  "Group": "D",
+  "Model": "deepseek-flash",
+  "Digest": "865b241315d78f8453aaa9829add4c5a89624299f93f28090719da75aada8766",
+  "Cutoff": 10.94,
+  "Report": {
+    "Mode": "model",
+    "Answer": {
+      "Root": "redis",
+      "Citations": [
+        "inspect_window"
+      ],
+      "Summary": "Redis探针前六中位4.08ms、后六50.17ms，最大71.74ms；api p95后六594ms，success仍100%。",
+      "Counter": "mysql 4.72ms、rabbitmq 6.45ms、ready 0、outbox 0，均正常，排除下游积压。",
+      "Next": "核对Redis PING与网络延迟，观察p95是否随Redis回落，并查回源量。"
+    },
+    "Calls": [
+      {
+        "Tool": "query_metrics",
+        "Data": {
+          "apis": 2,
+          "consumers": 1,
+          "mysql": 5.49,
+          "oldest": 0,
+          "outbox": 0,
+          "overdue": 0,
+          "p95": 793.41,
+          "qps": 8,
+          "rabbitmq": 10.5,
+          "ready": 0,
+          "redis": 51.85,
+          "success": 100,
+          "t": 10.94,
+          "unacked": 1
+        }
+      },
+      {
+        "Tool": "inspect_window",
+        "Data": {
+          "candidates": [
+            {
+              "Service": "redis",
+              "Score": 100,
+              "Evidence": [
+                "redis"
+              ]
+            },
+            {
+              "Service": "api",
+              "Score": 60,
+              "Evidence": [
+                "p95"
+              ]
+            }
+          ],
+          "dependencies": [
+            [
+              "api",
+              "outbox"
+            ],
+            [
+              "outbox",
+              "publisher"
+            ],
+            [
+              "publisher",
+              "rabbitmq"
+            ],
+            [
+              "rabbitmq",
+              "worker"
+            ],
+            [
+              "worker",
+              "storage"
+            ],
+            [
+              "mysql",
+              "outbox"
+            ],
+            [
+              "mysql",
+              "storage"
+            ],
+            [
+              "redis",
+              "api"
+            ]
+          ],
+          "observations": {
+            "apis": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "consumers": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "mysql": [
+              4.02,
+              4.72,
+              3.24,
+              5.77,
+              5.49
+            ],
+            "oldest": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "outbox": [
+              2,
+              0,
+              0,
+              2,
+              0
+            ],
+            "overdue": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "p95": [
+              47.38,
+              594.14,
+              32.24,
+              807.85,
+              793.41
+            ],
+            "qps": [
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            "rabbitmq": [
+              5.88,
+              6.45,
+              4.96,
+              10.5,
+              10.5
+            ],
+            "ready": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "redis": [
+              4.08,
+              50.17,
+              3.51,
+              71.74,
+              51.85
+            ],
+            "success": [
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "unacked": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "reference": {
+            "service": "redis",
+            "title": "缓存访问退化",
+            "check": "对照 Redis PING、Feed P95 和数据库时延。区分网络延迟与缓存冷启动。",
+            "action": "解除延迟后检查请求尾延迟及回源量。"
+          },
+          "signals": [
+            {
+              "Key": "p95",
+              "Service": "api",
+              "Method": "SLO",
+              "At": 3.67,
+              "Value": 807.85,
+              "Bound": 350
+            },
+            {
+              "Key": "redis",
+              "Service": "redis",
+              "Method": "SLO",
+              "At": 5.02,
+              "Value": 51.85,
+              "Bound": 65
+            }
+          ]
+        }
+      }
+    ],
+    "Tokens": 1322,
+    "Millis": 1573,
+    "Error": "",
+    "Usage": [
+      {
+        "Model": "deepseek-flash",
+        "prompt_tokens": 484,
+        "prompt_cache_hit_tokens": 256,
+        "completion_tokens": 22,
+        "total_tokens": 506
+      },
+      {
+        "Model": "deepseek-flash",
+        "prompt_tokens": 702,
+        "prompt_cache_hit_tokens": 128,
+        "completion_tokens": 114,
+        "total_tokens": 816
+      }
+    ]
+  }
+}

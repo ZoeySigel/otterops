@@ -1,0 +1,48 @@
+name: otterops-observe
+services:
+  collector:
+    image: otel/opentelemetry-collector-contrib:0.123.0
+    user: "0"
+    mem_limit: 192m
+    volumes:
+      - ./collector.yaml:/etc/otelcol-contrib/config.yaml:ro
+      - ../.runtime/logs:/signals:ro
+    networks: [default,lab]
+  tempo:
+    image: grafana/tempo:2.7.2
+    command: ["-config.file=/etc/config.yaml"]
+    volumes: ["./tempo.yaml:/etc/config.yaml:ro"]
+    ports: ["127.0.0.1:13200:3200"]
+    mem_limit: 420m
+  loki:
+    image: grafana/loki:3.5.0
+    command: ["-config.file=/etc/loki/local-config.yaml", "-querier.max-concurrent=2"]
+    tmpfs: ["/tmp/loki:size=128m,mode=1777"]
+    ports: ["127.0.0.1:13100:3100"]
+    mem_limit: 490m
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    volumes: ["./prometheus.yaml:/etc/prometheus/prometheus.yml:ro","./rules.yaml:/etc/prometheus/rules.yml:ro"]
+    command: ["--config.file=/etc/prometheus/prometheus.yml","--storage.tsdb.retention.time=6h","--storage.tsdb.retention.size=256MB"]
+    ports: ["127.0.0.1:19090:9090"]
+    mem_limit: 384m
+    networks: [default,lab]
+  alertmanager:
+    image: prom/alertmanager:v0.28.1
+    volumes: ["./alertmanager.yaml:/etc/alertmanager/alertmanager.yml:ro"]
+    ports: ["127.0.0.1:19093:9093"]
+    mem_limit: 96m
+  postgres:
+    image: pgvector/pgvector:pg18
+    environment:
+      POSTGRES_PASSWORD: ${OTTER_DB_PASSWORD:?set OTTER_DB_PASSWORD}
+      POSTGRES_DB: otterops
+    ports: ["127.0.0.1:15432:5432"]
+    volumes: ["metadata:/var/lib/postgresql"]
+    mem_limit: 320m
+volumes:
+  metadata:
+networks:
+  lab:
+    external: true
+    name: otterops-sandbox_default

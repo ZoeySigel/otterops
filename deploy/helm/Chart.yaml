@@ -1,0 +1,4 @@
+apiVersion: v2
+name: owlet-lab
+version: 0.1.0
+description: Isolated OtterOps release and recovery exercise

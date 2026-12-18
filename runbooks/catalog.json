@@ -1,0 +1,50 @@
+[
+  {
+    "service": "worker",
+    "title": "消费者停止或卡住",
+    "check": "检查消费者数量及 ready 趋势。若消费者归零且 Outbox 稳定，先核查 Worker 实例和版本。",
+    "action": "恢复实验 Worker，观察消费者重新注册和积压清空。"
+  },
+  {
+    "service": "publisher",
+    "title": "投递器停滞",
+    "check": "检查未投递意图年龄和 RabbitMQ 探针。若队列没有同步增长，优先检查投递器。",
+    "action": "启动投递器并核对发布确认、消费回执和业务记录。"
+  },
+  {
+    "service": "api",
+    "title": "网关后端降级",
+    "check": "比较两个 API 的 readiness 和依赖可用性。写请求返回异常仍可能已受理。",
+    "action": "恢复故障副本，验证双实例健康和幂等写入。"
+  },
+  {
+    "service": "redis",
+    "title": "缓存访问退化",
+    "check": "对照 Redis PING、Feed P95 和数据库时延。区分网络延迟与缓存冷启动。",
+    "action": "解除延迟后检查请求尾延迟及回源量。"
+  },
+  {
+    "service": "mysql",
+    "title": "数据库响应退化",
+    "check": "检查 MySQL 握手、事务延迟和连接池等待，排除单个缓存节点异常。",
+    "action": "解除网络延迟后等待事务完成，核对业务计数。"
+  },
+  {
+    "service": "rabbitmq",
+    "title": "消息代理不可达",
+    "check": "检查 AMQP 握手和连接重建。消费者退出与积压可能来自同一依赖。",
+    "action": "恢复代理连接，等待服务重新连接与回执补齐。"
+  },
+  {
+    "service": "unknown",
+    "title": "采集不完整",
+    "check": "确认指标采样时间和目标健康。缺失值不等于零。",
+    "action": "先恢复采集，再决定是否干预业务。"
+  },
+  {
+    "service": "healthy",
+    "title": "正常流量对照",
+    "check": "核对服务副本、消费回执和延迟是否保持稳定。",
+    "action": "持续观察，不执行修复。"
+  }
+]

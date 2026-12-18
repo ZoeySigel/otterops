@@ -1,0 +1,199 @@
+{
+  "ID": "OO-023",
+  "Group": "D",
+  "Model": "deepseek-flash",
+  "Digest": "87377fb19b37ad164c5b51711c867422fbfae5cec506118b6153d823c9575d4c",
+  "Cutoff": 9.85,
+  "Report": {
+    "Mode": "model",
+    "Answer": {
+      "Root": "healthy",
+      "Citations": [
+        "inspect_window"
+      ],
+      "Summary": "success恒100%，apis=2，ready/overdue=0；mysql/redis/rabbitmq中位约4.4/3.6/5.7ms，仅单点尖峰24/27/29ms。",
+      "Counter": "outbox中位1、最大3，unacked最大10后归0，属短时波动，无持续积压。",
+      "Next": "持续观察，核对副本与消费回执；若尖峰复现再查依赖。"
+    },
+    "Calls": [
+      {
+        "Tool": "query_metrics",
+        "Data": {
+          "apis": 2,
+          "consumers": 1,
+          "mysql": 4.41,
+          "oldest": 0,
+          "outbox": 3,
+          "overdue": 0,
+          "p95": 60.26,
+          "qps": 12,
+          "rabbitmq": 5.49,
+          "ready": 0,
+          "redis": 3.34,
+          "success": 100,
+          "t": 9.85,
+          "unacked": 0
+        }
+      },
+      {
+        "Tool": "inspect_window",
+        "Data": {
+          "candidates": null,
+          "dependencies": [
+            [
+              "api",
+              "outbox"
+            ],
+            [
+              "outbox",
+              "publisher"
+            ],
+            [
+              "publisher",
+              "rabbitmq"
+            ],
+            [
+              "rabbitmq",
+              "worker"
+            ],
+            [
+              "worker",
+              "storage"
+            ],
+            [
+              "mysql",
+              "outbox"
+            ],
+            [
+              "mysql",
+              "storage"
+            ],
+            [
+              "redis",
+              "api"
+            ]
+          ],
+          "observations": {
+            "apis": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "consumers": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "mysql": [
+              4.23,
+              4.7,
+              3.43,
+              24.46,
+              4.41
+            ],
+            "oldest": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "outbox": [
+              1,
+              3,
+              0,
+              3,
+              3
+            ],
+            "overdue": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "p95": [
+              31.66,
+              50.66,
+              29.8,
+              140.44,
+              60.26
+            ],
+            "qps": [
+              4,
+              12,
+              4,
+              12,
+              12
+            ],
+            "rabbitmq": [
+              5.66,
+              5.94,
+              5.05,
+              28.85,
+              5.49
+            ],
+            "ready": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "redis": [
+              3.94,
+              3.64,
+              3.04,
+              26.91,
+              3.34
+            ],
+            "success": [
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "unacked": [
+              10,
+              0,
+              0,
+              10,
+              0
+            ]
+          },
+          "reference": {
+            "service": "healthy",
+            "title": "正常流量对照",
+            "check": "核对服务副本、消费回执和延迟是否保持稳定。",
+            "action": "持续观察，不执行修复。"
+          },
+          "signals": null
+        }
+      }
+    ],
+    "Tokens": 1224,
+    "Millis": 1819,
+    "Error": "",
+    "Usage": [
+      {
+        "Model": "deepseek-flash",
+        "prompt_tokens": 484,
+        "prompt_cache_hit_tokens": 256,
+        "completion_tokens": 22,
+        "total_tokens": 506
+      },
+      {
+        "Model": "deepseek-flash",
+        "prompt_tokens": 600,
+        "prompt_cache_hit_tokens": 128,
+        "completion_tokens": 118,
+        "total_tokens": 718
+      }
+    ]
+  }
+}

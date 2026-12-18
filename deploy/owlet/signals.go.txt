@@ -1,0 +1,54 @@
+package main
+
+import (
+ "context"
+ "log/slog"
+ "os"
+ "time"
+ "github.com/gin-gonic/gin"
+ "github.com/prometheus/client_golang/prometheus"
+ "github.com/prometheus/client_golang/prometheus/promauto"
+ metrics "github.com/ZoeySigel/owlet-video/backend/internal/infra/metrics"
+ "go.opentelemetry.io/otel"
+ "go.opentelemetry.io/otel/attribute"
+ "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp"
+ "go.opentelemetry.io/otel/propagation"
+ "go.opentelemetry.io/otel/sdk/resource"
+ sdk "go.opentelemetry.io/otel/sdk/trace"
+ "go.opentelemetry.io/otel/trace"
+)
+var e2e=promauto.NewHistogram(prometheus.HistogramOpts{Name:"owlet_action_e2e_duration_seconds",Help:"Intent creation to apply, including redeliveries",Buckets:[]float64{.05,.1,.25,.5,1,2,5,10,30,60}})
+var publishDuration=promauto.NewHistogram(prometheus.HistogramOpts{Name:"owlet_publish_duration_seconds",Help:"Outbox batch publish and confirm"})
+func metricsAddr()string{if v:=os.Getenv("OTTER_METRICS_ADDR");v!=""{return v};return "127.0.0.1:9091"}
+func setupSignals(ctx context.Context,mode string)func(){
+ if mode=="publisher"{go metrics.RunServer(ctx,metricsAddr())}
+ if os.Getenv("OTEL_EXPORTER_OTLP_ENDPOINT")==""{return func(){}}
+ exporter,err:=otlptracehttp.New(ctx)
+ if err!=nil{panic(err)}
+ provider:=sdk.NewTracerProvider(sdk.WithBatcher(exporter),sdk.WithResource(resource.NewSchemaless(attribute.String("service.name","owlet-"+mode))))
+ otel.SetTracerProvider(provider)
+ return func(){shutdown,cancel:=context.WithTimeout(context.Background(),2*time.Second);defer cancel();provider.Shutdown(shutdown)}
+}
+func traceHTTP(c *gin.Context){
+ if c.Request.Method!="PUT"{c.Next();return}
+ ctx,span:=otel.Tracer("owlet").Start(c.Request.Context(),c.FullPath())
+ defer span.End()
+ c.Request=c.Request.WithContext(ctx);c.Next()
+ span.SetAttributes(attribute.Int("http.response.status_code",c.Writer.Status()))
+}
+func stage(ctx context.Context,name string,parent *string)(context.Context,func()){
+ p:=propagation.TraceContext{}
+ var options []trace.SpanStartOption
+ if *parent!="" {
+  ctx=p.Extract(ctx,propagation.MapCarrier{"traceparent":*parent})
+  options=append(options,trace.WithLinks(trace.Link{SpanContext:trace.SpanContextFromContext(ctx)}))
+ }
+ ctx,span:=otel.Tracer("owlet").Start(ctx,name,options...)
+ carrier:=propagation.MapCarrier{}
+ p.Inject(ctx,carrier)
+ *parent=carrier["traceparent"]
+ return ctx,func(){
+  slog.New(slog.NewJSONHandler(os.Stdout,nil)).Info(name,"trace_id",span.SpanContext().TraceID().String())
+  span.End()
+ }
+}

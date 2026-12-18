@@ -1,0 +1,231 @@
+{
+  "ID": "OO-056",
+  "Group": "D",
+  "Model": "deepseek-flash",
+  "Digest": "928f2aa6a4f09352cdd546e029b6548e906288cbb6fa40c57af481f4f57aabea",
+  "Cutoff": 12.99,
+  "Report": {
+    "Mode": "model",
+    "Answer": {
+      "Root": "mysql",
+      "Citations": [
+        "inspect_window"
+      ],
+      "Summary": "mysql前六中位3.6ms后六120.09ms，最大123.71ms；p95同步升至842.79ms。",
+      "Counter": "success恒100%、qps恒4、apis=2、ready=0、overdue=0，无积压与错误，反证非api自身故障。",
+      "Next": "核查MySQL握手、事务延迟与连接池等待，排除redis单点后复测。"
+    },
+    "Calls": [
+      {
+        "Tool": "query_metrics",
+        "Data": {
+          "apis": 2,
+          "consumers": 1,
+          "mysql": 120.05,
+          "oldest": 0,
+          "outbox": 1,
+          "overdue": 0,
+          "p95": 838.82,
+          "qps": 4,
+          "rabbitmq": 22.21,
+          "ready": 0,
+          "redis": 4.73,
+          "success": 100,
+          "t": 12.99,
+          "unacked": 1
+        }
+      },
+      {
+        "Tool": "inspect_window",
+        "Data": {
+          "candidates": [
+            {
+              "Service": "mysql",
+              "Score": 100,
+              "Evidence": [
+                "mysql"
+              ]
+            },
+            {
+              "Service": "api",
+              "Score": 60,
+              "Evidence": [
+                "p95"
+              ]
+            }
+          ],
+          "dependencies": [
+            [
+              "api",
+              "outbox"
+            ],
+            [
+              "outbox",
+              "publisher"
+            ],
+            [
+              "publisher",
+              "rabbitmq"
+            ],
+            [
+              "rabbitmq",
+              "worker"
+            ],
+            [
+              "worker",
+              "storage"
+            ],
+            [
+              "mysql",
+              "outbox"
+            ],
+            [
+              "mysql",
+              "storage"
+            ],
+            [
+              "redis",
+              "api"
+            ]
+          ],
+          "observations": {
+            "apis": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "consumers": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "mysql": [
+              3.6,
+              120.09,
+              3.1,
+              123.71,
+              120.05
+            ],
+            "oldest": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "outbox": [
+              1,
+              1,
+              0,
+              1,
+              1
+            ],
+            "overdue": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "p95": [
+              36.78,
+              842.79,
+              28.36,
+              847.63,
+              838.82
+            ],
+            "qps": [
+              4,
+              4,
+              4,
+              4,
+              4
+            ],
+            "rabbitmq": [
+              5.81,
+              6.83,
+              4.9,
+              26.57,
+              22.21
+            ],
+            "ready": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "redis": [
+              4.41,
+              4.39,
+              3.48,
+              22.28,
+              4.73
+            ],
+            "success": [
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "unacked": [
+              1,
+              1,
+              0,
+              1,
+              1
+            ]
+          },
+          "reference": {
+            "service": "mysql",
+            "title": "数据库响应退化",
+            "check": "检查 MySQL 握手、事务延迟和连接池等待，排除单个缓存节点异常。",
+            "action": "解除网络延迟后等待事务完成，核对业务计数。"
+          },
+          "signals": [
+            {
+              "Key": "mysql",
+              "Service": "mysql",
+              "Method": "SLO",
+              "At": 4.01,
+              "Value": 123.71,
+              "Bound": 65
+            },
+            {
+              "Key": "p95",
+              "Service": "api",
+              "Method": "SLO",
+              "At": 4.01,
+              "Value": 846.11,
+              "Bound": 350
+            }
+          ]
+        }
+      }
+    ],
+    "Tokens": 1311,
+    "Millis": 1446,
+    "Error": "",
+    "Usage": [
+      {
+        "Model": "deepseek-flash",
+        "prompt_tokens": 484,
+        "prompt_cache_hit_tokens": 256,
+        "completion_tokens": 22,
+        "total_tokens": 506
+      },
+      {
+        "Model": "deepseek-flash",
+        "prompt_tokens": 698,
+        "prompt_cache_hit_tokens": 256,
+        "completion_tokens": 107,
+        "total_tokens": 805
+      }
+    ]
+  }
+}

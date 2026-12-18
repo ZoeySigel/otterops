@@ -1,0 +1,12 @@
+{
+  "cutoff": 20.57,
+  "tools": {
+    "get_trace": {
+      "trace_id": "b22fc20dd0292048cd1f98e6f9f1b681",
+      "duration_ms": {
+        "publisher.relay": 3.23,
+        "worker.apply": 14.32
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "cutoff": 24.16,
+  "tools": {
+    "query_prometheus": {
+      "worker:9091": 0,
+      "api1:8080": 1,
+      "api2:8080": 1,
+      "publisher:9091": 1
+    },
+    "get_trace": {
+      "trace_id": "4d9889ea488e6e24fe2d1491c55b3f0c",
+      "duration_ms": {
+        "/api/v1/videos/:id/favorite": 23.96,
+        "outbox.accept": 13.92
+      }
+    }
+  }
+}

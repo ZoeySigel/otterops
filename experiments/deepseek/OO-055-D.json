@@ -1,0 +1,216 @@
+{
+  "ID": "OO-055",
+  "Group": "D",
+  "Model": "deepseek-flash",
+  "Digest": "2e240c820d0eb082323f768452f324cdb2ba118101c7f86b751558290fd6b596",
+  "Cutoff": 11.98,
+  "Report": {
+    "Mode": "model",
+    "Answer": {
+      "Root": "worker",
+      "Citations": [
+        "inspect_window"
+      ],
+      "Summary": "consumers 前六点中位数1、后六点中位数0，最小0、最大1、最后值0；ready 全0、outbox 最大2、overdue 全0，success 100%、qps 8。",
+      "Counter": "反证：ready 与 overdue 均为0，outbox 仅1-2，未见积压扩散；但消费者归零持续，符合 worker 停止或卡住。",
+      "Next": "核查 Worker 实例与版本，恢复实验 Worker，观察消费者重新注册及 outbox 清空。"
+    },
+    "Calls": [
+      {
+        "Tool": "query_metrics",
+        "Data": {
+          "apis": 2,
+          "consumers": 0,
+          "mysql": 4.39,
+          "oldest": 0,
+          "outbox": 2,
+          "overdue": 0,
+          "p95": 42.59,
+          "qps": 8,
+          "rabbitmq": 6.15,
+          "ready": 0,
+          "redis": 3.78,
+          "success": 100,
+          "t": 11.98,
+          "unacked": 3
+        }
+      },
+      {
+        "Tool": "inspect_window",
+        "Data": {
+          "candidates": [
+            {
+              "Service": "worker",
+              "Score": 96,
+              "Evidence": [
+                "consumers"
+              ]
+            }
+          ],
+          "dependencies": [
+            [
+              "api",
+              "outbox"
+            ],
+            [
+              "outbox",
+              "publisher"
+            ],
+            [
+              "publisher",
+              "rabbitmq"
+            ],
+            [
+              "rabbitmq",
+              "worker"
+            ],
+            [
+              "worker",
+              "storage"
+            ],
+            [
+              "mysql",
+              "outbox"
+            ],
+            [
+              "mysql",
+              "storage"
+            ],
+            [
+              "redis",
+              "api"
+            ]
+          ],
+          "observations": {
+            "apis": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "consumers": [
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "mysql": [
+              3.96,
+              4.18,
+              3.19,
+              22.1,
+              4.39
+            ],
+            "oldest": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "outbox": [
+              1,
+              2,
+              0,
+              2,
+              2
+            ],
+            "overdue": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "p95": [
+              43.78,
+              39.98,
+              31.95,
+              76.39,
+              42.59
+            ],
+            "qps": [
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            "rabbitmq": [
+              5.96,
+              5.91,
+              5.01,
+              20.81,
+              6.15
+            ],
+            "ready": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "redis": [
+              3.92,
+              4.04,
+              3.25,
+              26.34,
+              3.78
+            ],
+            "success": [
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "unacked": [
+              3,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          "reference": {
+            "service": "worker",
+            "title": "消费者停止或卡住",
+            "check": "检查消费者数量及 ready 趋势。若消费者归零且 Outbox 稳定，先核查 Worker 实例和版本。",
+            "action": "恢复实验 Worker，观察消费者重新注册和积压清空。"
+          },
+          "signals": [
+            {
+              "Key": "consumers",
+              "Service": "worker",
+              "Method": "SLO",
+              "At": 7.3,
+              "Value": 0,
+              "Bound": 1
+            }
+          ]
+        }
+      }
+    ],
+    "Tokens": 1306,
+    "Millis": 1588,
+    "Error": "",
+    "Usage": [
+      {
+        "Model": "deepseek-flash",
+        "prompt_tokens": 484,
+        "prompt_cache_hit_tokens": 256,
+        "completion_tokens": 22,
+        "total_tokens": 506
+      },
+      {
+        "Model": "deepseek-flash",
+        "prompt_tokens": 665,
+        "prompt_cache_hit_tokens": 256,
+        "completion_tokens": 135,
+        "total_tokens": 800
+      }
+    ]
+  }
+}

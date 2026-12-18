@@ -1,0 +1,7 @@
+{
+ "cutoff":18.62,
+ "tools":{
+   "get_recent_changes":{"workload":"worker","namespace":"otterops-lab","resourceVersion":"1266","event":"Helm upgrade","releaseRevision":3},
+   "inspect_kubernetes":{"rollout":"ready","consumersAtFirstObservation":0,"expectedReplicas":1}
+ }
+}

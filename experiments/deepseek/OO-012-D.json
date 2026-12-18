@@ -1,0 +1,216 @@
+{
+  "ID": "OO-012",
+  "Group": "D",
+  "Model": "deepseek-flash",
+  "Digest": "b4175309047b5ed1d717d0ad64e0027cc321a0be77d46a8e1f1e80dac2c70234",
+  "Cutoff": 9.9,
+  "Report": {
+    "Mode": "model",
+    "Answer": {
+      "Root": "api",
+      "Citations": [
+        "inspect_window"
+      ],
+      "Summary": "apis 前六点中位2、后六点中位1，最小1最大2末值1，持续低于正常2个；success 100%、qps 8 稳定，mysql/redis/rabbitmq 末值 4.27/5.07/6.74ms 正常，outbox 末值0、ready 0，无积压。",
+      "Counter": "apis 持续降为1，非短时尖峰；success 100% 与依赖探针正常构成反证，但单副本缺失仍属降级。",
+      "Next": "恢复故障 API 副本，验证双实例 readiness 与幂等写入。"
+    },
+    "Calls": [
+      {
+        "Tool": "query_metrics",
+        "Data": {
+          "apis": 1,
+          "consumers": 1,
+          "mysql": 4.27,
+          "oldest": 0,
+          "outbox": 0,
+          "overdue": 0,
+          "p95": 37.28,
+          "qps": 8,
+          "rabbitmq": 6.74,
+          "ready": 0,
+          "redis": 5.07,
+          "success": 100,
+          "t": 9.9,
+          "unacked": 0
+        }
+      },
+      {
+        "Tool": "inspect_window",
+        "Data": {
+          "candidates": [
+            {
+              "Service": "api",
+              "Score": 96,
+              "Evidence": [
+                "apis"
+              ]
+            }
+          ],
+          "dependencies": [
+            [
+              "api",
+              "outbox"
+            ],
+            [
+              "outbox",
+              "publisher"
+            ],
+            [
+              "publisher",
+              "rabbitmq"
+            ],
+            [
+              "rabbitmq",
+              "worker"
+            ],
+            [
+              "worker",
+              "storage"
+            ],
+            [
+              "mysql",
+              "outbox"
+            ],
+            [
+              "mysql",
+              "storage"
+            ],
+            [
+              "redis",
+              "api"
+            ]
+          ],
+          "observations": {
+            "apis": [
+              2,
+              1,
+              1,
+              2,
+              1
+            ],
+            "consumers": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "mysql": [
+              3.66,
+              4.15,
+              3.27,
+              21.79,
+              4.27
+            ],
+            "oldest": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "outbox": [
+              2,
+              2,
+              0,
+              2,
+              0
+            ],
+            "overdue": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "p95": [
+              70.56,
+              41.44,
+              35.45,
+              103.68,
+              37.28
+            ],
+            "qps": [
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            "rabbitmq": [
+              6.98,
+              5.95,
+              5.23,
+              32.29,
+              6.74
+            ],
+            "ready": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "redis": [
+              3.6,
+              4.28,
+              3.09,
+              20.35,
+              5.07
+            ],
+            "success": [
+              100,
+              100,
+              100,
+              100,
+              100
+            ],
+            "unacked": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "reference": {
+            "service": "api",
+            "title": "网关后端降级",
+            "check": "比较两个 API 的 readiness 和依赖可用性。写请求返回异常仍可能已受理。",
+            "action": "恢复故障副本，验证双实例健康和幂等写入。"
+          },
+          "signals": [
+            {
+              "Key": "apis",
+              "Service": "api",
+              "Method": "SLO",
+              "At": 5.82,
+              "Value": 1,
+              "Bound": 2
+            }
+          ]
+        }
+      }
+    ],
+    "Tokens": 1317,
+    "Millis": 1556,
+    "Error": "",
+    "Usage": [
+      {
+        "Model": "deepseek-flash",
+        "prompt_tokens": 484,
+        "prompt_cache_hit_tokens": 256,
+        "completion_tokens": 22,
+        "total_tokens": 506
+      },
+      {
+        "Model": "deepseek-flash",
+        "prompt_tokens": 655,
+        "prompt_cache_hit_tokens": 256,
+        "completion_tokens": 156,
+        "total_tokens": 811
+      }
+    ]
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "ID": "OO-007",
+  "Group": "C",
+  "Model": "deepseek-flash",
+  "Digest": "0833f5c6d0e3d3b83c3af761398c4144653c585c59ccb4e6df764dc1402bf61c",
+  "Cutoff": 9.62,
+  "Report": {
+    "Mode": "model",
+    "Answer": {
+      "Root": "mysql",
+      "Citations": [
+        "inspect_window"
+      ],
+      "Summary": "mysql前六中位3.98ms后六49.54ms持续升高，p95由62升至356ms；success仍100%，qps稳定8，redis/rabbitmq仅短时尖峰。",
+      "Counter": "反证：success 100%、ready与overdue为0、apis=2，未见请求失败或积压。",
+      "Next": "核查mysql慢查询与连接池，确认49ms延迟是否持续并排除次生影响。"
+    },
+    "Calls": [
+      {
+        "Tool": "query_metrics",
+        "Data": {
+          "apis": 2,
+          "consumers": 1,
+          "mysql": 49.81,
+          "oldest": 0,
+          "outbox": 2,
+          "overdue": 0,
+          "p95": 352.18,
+          "qps": 8,
+          "rabbitmq": 19.38,
+          "ready": 0,
+          "redis": 4.57,
+          "success": 100,
+          "t": 9.62,
+          "unacked": 0
+        }
+      },
+      {
+        "Tool": "inspect_window",
+        "Data": {
+          "apis": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "consumers": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "mysql": [
+            3.98,
+            49.54,
+            3.46,
+            51.73,
+            49.81
+          ],
+          "oldest": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "outbox": [
+            2,
+            2,
+            0,
+            2,
+            2
+          ],
+          "overdue": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "p95": [
+            62.09,
+            355.62,
+            32.69,
+            360.89,
+            352.18
+          ],
+          "qps": [
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "rabbitmq": [
+            6.42,
+            7.79,
+            5.07,
+            29.15,
+            19.38
+          ],
+          "ready": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "redis": [
+            3.79,
+            4.47,
+            3.24,
+            25.56,
+            4.57
+          ],
+          "success": [
+            100,
+            100,
+            100,
+            100,
+            100
+          ],
+          "unacked": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "Tokens": 1114,
+    "Millis": 1307,
+    "Error": "",
+    "Usage": [
+      {
+        "Model": "deepseek-flash",
+        "prompt_tokens": 484,
+        "prompt_cache_hit_tokens": 256,
+        "completion_tokens": 22,
+        "total_tokens": 506
+      },
+      {
+        "Model": "deepseek-flash",
+        "prompt_tokens": 495,
+        "prompt_cache_hit_tokens": 128,
+        "completion_tokens": 113,
+        "total_tokens": 608
+      }
+    ]
+  }
+}

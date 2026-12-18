@@ -1,0 +1,15 @@
+image: otterops-owlet:lab
+brokenWorker: false
+dependencies:
+  mysql:
+    image: mysql:8.4
+    port: 3306
+    dir: /var/lib/mysql
+  redis:
+    image: redis:7-alpine
+    port: 6379
+    dir: /data
+  rabbitmq:
+    image: rabbitmq:4.1-management-alpine
+    port: 5672
+    dir: /var/lib/rabbitmq

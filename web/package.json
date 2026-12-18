@@ -1,0 +1,6 @@
+{
+ "name":"otterops-console","private":true,"type":"module",
+ "scripts":{"dev":"vite","build":"tsc --noEmit && vite build","check":"tsc --noEmit"},
+ "dependencies":{"react":"^19.1.0","react-dom":"^19.1.0","lucide-react":"^0.525.0","echarts":"^5.6.0"},
+ "devDependencies":{"vite":"^6.4.0","typescript":"~5.8.3","@types/react":"^19.1.0","@types/react-dom":"^19.1.0","prettier":"^3.5.0","playwright":"^1.56.0"}
+}
